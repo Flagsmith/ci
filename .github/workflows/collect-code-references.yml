@@ -21,6 +21,9 @@ on:
         description: Flagsmith admin API key
         required: true
 
+permissions:
+  contents: read
+
 jobs:
   fetch-feature-names:
     name: "Flagsmith: Fetch feature names"
