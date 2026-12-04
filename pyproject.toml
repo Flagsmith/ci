@@ -8,7 +8,7 @@ version = "0.0.0"
 description = "Continuous Integration tooling to integrate with Flagsmith."
 requires-python = ">=3.14"
 dependencies = [
-    "requests~=2.32.5",  # HTTP client for Flagsmith API calls
+    "requests~=2.33.0",  # HTTP client for Flagsmith API calls
 ]
 
 [project.scripts]
