@@ -33,7 +33,7 @@ jobs:
     steps:
       - name: Fetch feature names
         id: fetch-feature-names
-        uses: Flagsmith/ci/.github/actions/fetch-feature-names@e97821fb0977991fd5eef3eb6e429ee82d7a2e90 # v1.0.0
+        uses: Flagsmith/ci/.github/actions/fetch-feature-names@39868a9710f5149380687f546ef66c0a34f7e5d6 # v1.0.1
         with:
           flagsmith_project_id: ${{ inputs.flagsmith_project_id }}
           flagsmith_admin_api_url: ${{ inputs.flagsmith_admin_api_url }}
@@ -53,7 +53,7 @@ jobs:
 
       - name: Scan code references
         id: scan-code-references
-        uses: Flagsmith/ci/.github/actions/scan-code-references@e97821fb0977991fd5eef3eb6e429ee82d7a2e90 # v1.0.0
+        uses: Flagsmith/ci/.github/actions/scan-code-references@39868a9710f5149380687f546ef66c0a34f7e5d6 # v1.0.1
         with:
           feature_names: ${{ needs.fetch-feature-names.outputs.feature_names }}
 
@@ -63,7 +63,7 @@ jobs:
     needs: scan-code-references
     steps:
       - name: Upload code references
-        uses: Flagsmith/ci/.github/actions/upload-code-references@e97821fb0977991fd5eef3eb6e429ee82d7a2e90 # v1.0.0
+        uses: Flagsmith/ci/.github/actions/upload-code-references@39868a9710f5149380687f546ef66c0a34f7e5d6 # v1.0.1
         with:
           code_references: ${{ needs.scan-code-references.outputs.code_references }}
           flagsmith_project_id: ${{ inputs.flagsmith_project_id }}
