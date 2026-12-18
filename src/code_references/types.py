@@ -19,3 +19,4 @@ class FeatureFlagCodeReferencesScan(TypedDict):
     vcs_provider: NotRequired[VcsProviderEnum]
     revision: str
     code_references: list[CodeReferenceSubmit]
+    vcs_provider: NotRequired[str]
