@@ -68,7 +68,7 @@ def scan_code_references(
                         continue
                     # A call such as get_feature("name"), or useFlags(["name"]).
                     pattern = (
-                        r"""(?i:(?:feature|flag|getvalue)\w*\(\s*(?:\[[^\]]*)?(["'])"""
+                        r"""(?i:(?:(?:feature|flag)\w*|(?<!\w)getvalue)\(\s*(?:\[[^\]]*)?(["'])"""
                         rf"{re.escape(feature_name)})\1"
                     )
                     if re.search(pattern, "".join(context)):

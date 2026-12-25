@@ -122,6 +122,8 @@ def test_scan_code_references__multiline_reference__yields_code_reference(
         pytest.param('get_feature("other_flag")', id="different_flag"),
         pytest.param('"my_flag" in config', id="string_literal"),
         pytest.param("my_flag = True", id="variable_name"),
+        pytest.param('forgetValue("my_flag")', id="suffix_of_other_call"),
+        pytest.param('getValueForUser("my_flag")', id="prefix_of_other_call"),
         pytest.param(
             'useFlags(["other_flag"], "my_flag")',
             id="after_useFlags_list",
