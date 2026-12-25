@@ -66,9 +66,11 @@ def scan_code_references(
                 for feature_name in feature_names:
                     if feature_name not in line:
                         continue
-                    pattern = rf"""(?i:(?:feature|flag)\w*\(\s*(["']){
-                        re.escape(feature_name)
-                    })\1"""
+                    # A call such as get_feature("name"), or useFlags(["name"]).
+                    pattern = (
+                        r"""(?i:(?:feature|flag|getvalue)\w*\(\s*(?:\[[^\]]*)?(["'])"""
+                        rf"{re.escape(feature_name)})\1"
+                    )
                     if re.search(pattern, "".join(context)):
                         references_count += 1
                         yield {
