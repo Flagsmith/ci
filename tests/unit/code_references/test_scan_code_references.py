@@ -70,6 +70,9 @@ def test_list_repository_files__returns_tracked_files(
         pytest.param('is_feature_enabled("my_flag")', id="is_feature_enabled"),
         pytest.param('hasFeature("my_flag")', id="hasFeature"),
         pytest.param('check_flag("my_flag")', id="check_flag"),
+        pytest.param('flagsmith.getValue("my_flag")', id="getValue"),
+        pytest.param('useFlags(["my_flag"])', id="useFlags"),
+        pytest.param('useFlags(["other_flag", "my_flag"])', id="useFlags_several"),
     ],
 )
 def test_scan_code_references__flag_referenced__yields_code_reference(
@@ -119,6 +122,12 @@ def test_scan_code_references__multiline_reference__yields_code_reference(
         pytest.param('get_feature("other_flag")', id="different_flag"),
         pytest.param('"my_flag" in config', id="string_literal"),
         pytest.param("my_flag = True", id="variable_name"),
+        pytest.param('forgetValue("my_flag")', id="suffix_of_other_call"),
+        pytest.param('getValueForUser("my_flag")', id="prefix_of_other_call"),
+        pytest.param(
+            'useFlags(["other_flag"], "my_flag")',
+            id="after_useFlags_list",
+        ),
     ],
 )
 def test_scan_code_references__flag_not_referenced__yields_nothing(

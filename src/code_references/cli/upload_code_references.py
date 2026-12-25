@@ -17,10 +17,11 @@ def upload_code_references(
     repository_url: str,
     revision: str,
 ) -> int:
-    """Upload code references to Flagsmith API. Returns count of uploaded references."""
-    if not code_references:
-        return 0
+    """Upload code references to Flagsmith API. Returns count of uploaded references.
 
+    An empty scan is uploaded too: Flagsmith keeps the latest scan per repository, so
+    skipping it would leave references that are no longer in the code.
+    """
     response = requests.post(
         f"{api_url}/api/v1/projects/{project_id}/code-references/",
         headers={"Authorization": f"Api-Key {api_key}"},
@@ -48,10 +49,7 @@ def main() -> None:
         repository_url=os.environ["REPOSITORY_URL"],
         revision=os.environ["REVISION"],
     )
-    if count:
-        print(f"Uploaded {count} code references.")
-    else:
-        print("No code references to upload.")
+    print(f"Uploaded {count} code references.")
 
 
 if __name__ == "__main__":
