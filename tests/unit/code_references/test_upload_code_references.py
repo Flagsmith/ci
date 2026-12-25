@@ -7,11 +7,14 @@ from code_references.cli.upload_code_references import main, upload_code_referen
 from code_references.types import CodeReferenceSubmit
 
 
-def test_upload_code_references__empty_list__skips_api_call(
+def test_upload_code_references__empty_list__posts_empty_scan(
     mocker: MockerFixture,
 ) -> None:
     # Given
-    mock_post = mocker.patch("code_references.cli.upload_code_references.requests.post")
+    mock_post = mocker.patch(
+        "code_references.cli.upload_code_references.requests.post",
+        return_value=Mock(ok=True),
+    )
 
     # When
     result = upload_code_references(
@@ -25,7 +28,15 @@ def test_upload_code_references__empty_list__skips_api_call(
 
     # Then
     assert result == 0
-    mock_post.assert_not_called()
+    mock_post.assert_called_once_with(
+        "https://api.flagsmith.com/api/v1/projects/123/code-references/",
+        headers={"Authorization": "Api-Key ser.test_key"},
+        json={
+            "repository_url": "https://github.com/acme/repo",
+            "revision": "abc123",
+            "code_references": [],
+        },
+    )
 
 
 def test_upload_code_references__posts_references_to_api(
@@ -123,7 +134,7 @@ def test_main__with_references__uploads_and_prints(
     assert "Uploaded 1 code references." in captured.out
 
 
-def test_main__no_references__prints_message(
+def test_main__no_references__uploads_and_prints(
     monkeypatch: pytest.MonkeyPatch,
     mocker: MockerFixture,
     capsys: pytest.CaptureFixture[str],
@@ -136,12 +147,15 @@ def test_main__no_references__prints_message(
     monkeypatch.setenv("REPOSITORY_URL", "https://github.com/acme/repo")
     monkeypatch.setenv("REVISION", "abc123")
 
-    mock_post = mocker.patch("code_references.cli.upload_code_references.requests.post")
+    mock_post = mocker.patch(
+        "code_references.cli.upload_code_references.requests.post",
+        return_value=Mock(ok=True),
+    )
 
     # When
     main()
 
     # Then
     captured = capsys.readouterr()
-    assert "No code references to upload." in captured.out
-    mock_post.assert_not_called()
+    assert "Uploaded 0 code references." in captured.out
+    mock_post.assert_called_once()
